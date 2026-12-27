@@ -1,0 +1,100 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>La Retro · Siempre pirata</title>
+<meta name="claude:search" content="Página de La Retro, proyecto musical de El Chino. Se pueden escuchar dos temas en un tocadiscos animado y ver fotos en vivo. Diseño negro y dorado.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Yellowtail&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--n:#080603;--o:#f2b63a;--c:#ffe9a8;--b:#8a5a12;--t:#f5ead2;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:var(--n);color-scheme:dark}
+*{box-sizing:inherit;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--n);color:var(--t);font:400 1.05rem/1.6 Barlow,sans-serif;overflow-x:hidden}
+canvas#p{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.hero{min-height:92vh;display:grid;place-content:center;justify-items:center;text-align:center;padding:2rem 1rem;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;top:-10%;width:36vw;height:120%;background:linear-gradient(#f2b63a55,transparent 80%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transform-origin:top;animation:luz 6s ease-in-out infinite alternate}
+.hero::before{left:0}.hero::after{right:0;animation-delay:-4s}
+@keyframes luz{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.logo{position:relative;z-index:1;width:min(560px,88vw);filter:drop-shadow(0 0 30px #f2b63a66);animation:golpe 1.3s cubic-bezier(.2,1.5,.4,1) both,late 3s 1.3s ease-in-out infinite}
+@keyframes golpe{from{transform:scale(3) rotate(-12deg);opacity:0;filter:blur(20px)}}
+@keyframes late{50%{transform:scale(1.035)}}
+h1,h2{font-family:Cinzel,serif;font-weight:900;line-height:1.1;background:linear-gradient(100deg,var(--b),var(--o),#fff6d5,var(--o),var(--b));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 5s linear infinite}
+@keyframes brillo{to{background-position:-250% 0}}
+h1{font-size:clamp(1.6rem,5vw,2.8rem);margin-top:1.5rem;position:relative}h2{font-size:clamp(2rem,6vw,3.4rem);text-align:center;margin-bottom:2rem}
+.btn{display:inline-block;position:relative;z-index:1;margin-top:1.5rem;padding:.85rem 2.2rem;border:0;border-radius:99px;background:linear-gradient(var(--c),var(--o) 55%,var(--b));color:#1a1002;font:700 1rem Cinzel,serif;text-decoration:none;cursor:pointer;box-shadow:0 0 25px #f2b63a55;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 45px #f2b63aaa}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cinta{overflow:hidden;background:linear-gradient(90deg,var(--b),var(--o),var(--b));color:#140c01;transform:rotate(-2deg) scale(1.03);padding:.4rem 0;white-space:nowrap;font:1.7rem Yellowtail,cursive}
+.cinta div{display:inline-block;animation:pasa 18s linear infinite}@keyframes pasa{to{transform:translateX(-50%)}}
+section{padding:5rem 1.2rem;max-width:1100px;margin:auto}
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem;align-items:center}
+.disco{width:min(340px,80vw);aspect-ratio:1;margin:auto;border-radius:50%;background:repeating-radial-gradient(#111 0 3px,#24201a 4px 5px);box-shadow:0 0 60px #f2b63a44;display:grid;place-items:center;animation:gira 3s linear infinite paused}
+.disco img{width:52%}.on .disco{animation-play-state:running}@keyframes gira{to{transform:rotate(360deg)}}
+.tema{display:flex;justify-content:space-between;gap:1rem;width:100%;padding:1.1rem 0;background:none;border:0;border-bottom:1px solid #f2b63a44;color:var(--t);font:700 1.2rem Cinzel,serif;cursor:pointer;text-align:left}
+.tema[aria-pressed=true]{color:var(--o)}
+#eq{width:100%;height:90px;margin-top:1.5rem}input[type=range]{width:100%;accent-color:var(--o)}
+.posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;align-items:center}
+.posters img{width:100%;display:block;border:2px solid var(--o);border-radius:10px;box-shadow:0 20px 60px #f2b63a33;transition:transform .15s}
+.fotos{columns:2 260px;column-gap:1rem}.fotos img{width:100%;margin-bottom:1rem;border-radius:6px;filter:sepia(.35) brightness(1.15);transition:filter .5s,transform .5s;break-inside:avoid}
+.fotos img:hover{filter:none;transform:scale(1.03)}
+.frase{font:clamp(2rem,6vw,3.6rem)/1.25 Yellowtail,cursive;text-align:center;color:var(--c)}
+footer{text-align:center;padding:4rem 1rem;border-top:1px solid #f2b63a44}
+.js .r{opacity:0;transform:scale(.85) rotate(-3deg);transition:.8s cubic-bezier(.2,1.3,.4,1)}.js .r.v{opacity:1;transform:none}
+.telon{position:fixed;inset:0;z-index:20;pointer-events:none;display:flex;visibility:hidden;animation:fin 2.2s}
+.telon i{flex:1;background:repeating-linear-gradient(90deg,#171003 0 30px,#4a3107 55px,#171003 80px);animation:abre 1.4s .5s cubic-bezier(.7,0,.3,1) forwards}
+.telon i+i{--d:101%}.telon i:first-child{--d:-101%}@keyframes abre{to{transform:translateX(var(--d))}}@keyframes fin{0%,99%{visibility:visible}}
+.rayos{position:absolute;width:170vmax;height:170vmax;left:50%;top:45%;translate:-50% -50%;background:repeating-conic-gradient(#f2b63a22 0 5deg,transparent 5deg 18deg);mask:radial-gradient(#000,transparent 60%);animation:gira 40s linear infinite;opacity:calc(.6 + var(--beat,0))}
+.halo{position:relative;z-index:1;scale:calc(1 + var(--beat,0)*.12)}
+.disco{box-shadow:0 0 calc(50px + var(--beat,0)*130px) #f2b63a88}
+.anillo{height:430px;perspective:1100px;display:grid;place-items:center;overflow:hidden}
+.anillo div{width:min(250px,58vw);aspect-ratio:1;position:relative;transform-style:preserve-3d;animation:orbita 16s linear infinite}
+.anillo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0d0a06;border:2px solid var(--o);border-radius:14px;box-shadow:0 0 40px #f2b63a55;transform:rotateY(calc(var(--i)*72deg)) translateZ(min(330px,75vw))}
+.anillo div:hover{animation-play-state:paused}
+@keyframes orbita{from{transform:translateZ(-330px) rotateY(0)}to{transform:translateZ(-330px) rotateY(-360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="telon" aria-hidden="true"><i></i><i></i></div>
+<canvas id="p" aria-hidden="true"></canvas>
+<header class="hero"><div class="rayos" aria-hidden="true"></div><div class="halo"><img class="logo" src="logo.png" alt="La Retro, siempre pirata"></div><h1>El Chino y La Retro</h1><a class="btn" href="#musica">Escuchar los temas</a></header>
+<div class="cinta" aria-hidden="true"><div id="m"></div></div>
+<section id="musica"><h2>Dale play</h2><div class="deck">
+<div class="disco"><img id="tapa" src="logo.png" alt=""></div>
+<div><button class="tema" data-s="siempre-pirata.mp3" data-i="logo.png" aria-pressed="false">Siempre pirata <small style="margin-left:auto">4:03</small> <span>▶</span></button>
+<button class="tema" data-s="cambias-mi-amor.mp3" data-i="logo-cambias.png" aria-pressed="false">Cambias mi amor <small style="margin-left:auto">3:37</small> <span>▶</span></button>
+<button class="tema" data-s="tema-3.mp3" data-i="logo.png" aria-pressed="false">Tu misterioso alguien <small style="margin-left:auto">3:44</small> <span>▶</span></button>
+<canvas id="eq" width="600" height="90" aria-hidden="true"></canvas><input type="range" id="t" value="0" max="100" step="0.1" aria-label="Avance del tema"><div style="display:flex;justify-content:space-between"><span id="ya">0:00</span><span id="total">0:00</span></div></div></div></section>
+<section><h2>La voz de la fiesta</h2><div class="posters"><img class="r" src="chino.jpg" alt="Afiche de El Chino y La Retro"><img class="r" src="retro.jpg" alt="Afiche de La Retro, siempre pirata"></div></section>
+<section><h2>El universo Retro</h2><div class="anillo"><div>
+<img style="--i:0" src="calavera.jpg" alt="Calavera con corona, firmada Truste"><img style="--i:1" src="logo-cambias.png" alt="La Retro, Cambias mi amor"><img style="--i:2" src="violeta.jpg" alt="Logo violeta de La Retro"><img style="--i:3" src="chino.jpg" alt="El Chino y La Retro"><img style="--i:4" src="retro.jpg" alt="La Retro, siempre pirata"></div></div></section>
+<section><h2>En vivo</h2><div class="fotos"><img class="r" src="vivo4.jpg" alt="Recuerdo de la banda en vivo"><img class="r" src="vivo1.jpg" alt="La banda tocando"><img class="r" src="vivo2.jpg" alt="El cantante con la banda"><img class="r" src="vivo3.jpg" alt="Show con bola de espejos"></div></section>
+<section><p class="frase r">La vida es una canción que no debés dejar de bailar</p></section>
+<footer><h2>Siempre pirata</h2><a class="btn" href="https://www.youtube.com/channel/UC8LNRug-yIs4bYEzEBua48A" target="_blank" rel="noopener">Ver en YouTube</a> <a class="btn" href="https://www.tiktok.com/@cristhianmonzon10" target="_blank" rel="noopener">Ver en TikTok</a></footer>
+<script>
+const $=s=>document.querySelector(s),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+$("#m").textContent="Siempre pirata ♫ La Retro ♪ Cambias mi amor ★ Tu misterioso alguien ♫ ".repeat(12);
+document.documentElement.classList.add("js");
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add("v")),{threshold:.15});
+document.querySelectorAll(".r").forEach(e=>io.observe(e));
+document.querySelectorAll(".posters img").forEach(i=>{i.onpointermove=e=>{if(calm)return;const r=i.getBoundingClientRect();i.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*14}deg)`};i.onpointerleave=()=>i.style.transform=""});
+const a=new Audio(),temas=[...document.querySelectorAll(".tema")],bar=$("#t");let an,ctx,cur;
+function ui(){const on=!a.paused;$(".deck").classList.toggle("on",on);temas.forEach(b=>{const s=on&&b===cur;b.setAttribute("aria-pressed",s);b.lastElementChild.textContent=s?"❚❚":"▶"})}
+temas.forEach(b=>b.onclick=()=>{
+ if(!ctx)try{ctx=new AudioContext();an=ctx.createAnalyser();an.fftSize=128;ctx.createMediaElementSource(a).connect(an);an.connect(ctx.destination)}catch(e){}
+ ctx&&ctx.resume();
+ if(cur!==b){cur=b;a.src=b.dataset.s;$("#tapa").src=b.dataset.i;a.play()}else a.paused?a.play():a.pause()});
+a.onplay=a.onpause=ui;const min=s=>Math.floor((s||0)/60)+":"+String(Math.floor((s||0)%60)).padStart(2,"0");
+const reloj=()=>{bar.value=a.currentTime/a.duration*100||0;$("#ya").textContent=min(a.currentTime);$("#total").textContent=min(a.duration)};
+a.ontimeupdate=a.onloadedmetadata=a.onseeked=reloj;
+bar.oninput=()=>{if(a.duration)a.currentTime=bar.value/100*a.duration};
+const c=$("#p"),x=c.getContext("2d"),q=$("#eq").getContext("2d");let P=[];
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();onresize=size;
+const nueva=(px,py,v)=>({x:px,y:py,vx:(Math.random()-.5)*v,vy:v>1?(Math.random()-.5)*v:-.2-Math.random()*.6,l:v>1?60:1e9,s:1+Math.random()*2.5,n:Math.random()<.12});
+for(let i=0;i<60;i++)P.push(nueva(Math.random()*innerWidth,Math.random()*innerHeight,.4));
+if(!calm)addEventListener("pointerdown",e=>{for(let i=0;i<24;i++)P.push(nueva(e.clientX,e.clientY,8))});
+const d=new Uint8Array(64);
+function fuego(px,py){const col=["#ffd36a","#fff3c4","#ff9d2e","#b66bff"][Math.random()*4|0];for(let i=0;i<70;i++){const g=i*.09,v=1+Math.random()*5;P.push({x:px,y:py,vx:Math.cos(g)*v,vy:Math.sin(g)*v,l:45+Math.random()*30,s:1+Math.random()*2,c:col})}}
+if(!calm){setInterval(()=>document.hidden||fuego(Math.random()*c.width,Math.random()*c.height*.5),1600);setTimeout(()=>{for(let i=1;i<6;i++)setTimeout(()=>fuego(c.width*i/6,c.height*.3),i*150)},1200);
+ addEventListener("pointermove",e=>P.push({...nueva(e.clientX,e.clientY,2),l:25}))}
+(function loop(t=0){
+ x.clearRect(0,0,c.width,c.height);x.fillStyle="#ffd36a";
+ P=P.filter(p=>--p.l>0);
+ for(const p of P){x.fillStyle=p.c||"#ffd36a";if(!calm){p.x+=p.vx;p.y+=p.vy;if(p.c){p.vy+=.05;p.vx*=.98}}if(p.y<-20&&p.l>100){p.y=c.height+10;p.x=Math.random()*c.width}
+  x.globalAlpha=.35+.35*Math.sin(t/300+p.s*9);if(p.n){x.font=8+p.s*6+"px serif";x.fillText("♪",p.x,p.y)}else{x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill()}}
+ an&&an.getByteFrequencyData(d);const beat=a.paused?0:(d[1]+d[2]+d[3])/765;document.documentElement.style.setProperty("--beat",calm?0:beat**3);q.clearRect(0,0,600,90);q.fillStyle="#f2b63a";
+ for(let i=0;i<40;i++){const h=a.paused?4:Math.max(4,d[i]/255*90);q.fillRect(i*15,90-h,10,h)}
+ requestAnimationFrame(loop)})();
+</script></body></html>
